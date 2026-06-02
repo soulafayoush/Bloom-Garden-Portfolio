@@ -1,0 +1,58 @@
+import type { Category } from "@/types";
+
+export const categories: Category[] = [
+  {
+    id: "cat-1",
+    name: "Roses",
+    slug: "roses",
+    description: "Classic and romantic red, white, and pink roses",
+    image: "/images/rose-bouquet.jpg",
+    productCount: 24,
+    count: 24,
+  },
+  {
+    id: "cat-2",
+    name: "Tulips",
+    slug: "tulips",
+    description: "Graceful spring tulips in every color",
+    image: "/images/pink-tulips.jpg",
+    productCount: 18,
+    count: 18,
+  },
+  {
+    id: "cat-3",
+    name: "Lilies",
+    slug: "lilies",
+    description: "Fragrant Oriental and Asiatic lilies",
+    image: "/images/white-lilies.jpg",
+    productCount: 15,
+    count: 15,
+  },
+  {
+    id: "cat-4",
+    name: "Orchids",
+    slug: "orchids",
+    description: "Exotic Phalaenopsis and Dendrobium orchids",
+    image: "/images/orchid-set.jpg",
+    productCount: 12,
+    count: 12,
+  },
+  {
+    id: "cat-5",
+    name: "Wedding Bouquets",
+    slug: "wedding-bouquets",
+    description: "Bridal bouquets and wedding florals",
+    image: "/images/wedding-bouquet.jpg",
+    productCount: 20,
+    count: 20,
+  },
+  {
+    id: "cat-6",
+    name: "Gift Flowers",
+    slug: "gift-flowers",
+    description: "Perfect flower arrangements for gifting",
+    image: "/images/gift-box.jpg",
+    productCount: 32,
+    count: 32,
+  },
+];

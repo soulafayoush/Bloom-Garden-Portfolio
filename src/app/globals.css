@@ -1,0 +1,465 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   BLOOM GARDEN — Dark Luxury Portfolio Theme
+   Pure Purple Derivatives Palette
+   ============================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-cairo), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-inter), monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Custom brand colors — Pure Purple Derivatives */
+  --color-bloom-primary: #8b5cf6;
+  --color-bloom-deep: #5b21b6;
+  --color-bloom-violet: #7c3aed;
+  --color-bloom-light: #a78bfa;
+  --color-bloom-lilac: #c4b5fd;
+  --color-bloom-soft: #ddd6fe;
+  --color-bloom-subtle: #ede9fe;
+  --color-bloom-ghost: #f5f3ff;
+
+  /* "Floral" palette — remapped to purple spectrum */
+  --color-floral-50: #f5f3ff;
+  --color-floral-100: #ede9fe;
+  --color-floral-200: #ddd6fe;
+  --color-floral-300: #c4b5fd;
+  --color-floral-400: #a78bfa;
+  --color-floral-500: #8b5cf6;
+  --color-floral-600: #7c3aed;
+  --color-floral-700: #6d28d9;
+  --color-floral-800: #5b21b6;
+  --color-floral-900: #4c1d95;
+
+  /* "Lavender" palette — deeper purple */
+  --color-lavender-50: #f5f3ff;
+  --color-lavender-100: #ede9fe;
+  --color-lavender-200: #ddd6fe;
+  --color-lavender-300: #c4b5fd;
+  --color-lavender-400: #a78bfa;
+  --color-lavender-500: #8b5cf6;
+  --color-lavender-600: #7c3aed;
+  --color-lavender-700: #6d28d9;
+  --color-lavender-800: #5b21b6;
+  --color-lavender-900: #4c1d95;
+}
+
+/* ============================================
+   ROOT: Dark by Default — Purple Tinted
+   ============================================ */
+:root {
+  --radius: 0.75rem;
+
+  /* Deep dark backgrounds with purple tint */
+  --background: #08080f;
+  --foreground: #f5f3ff;
+
+  /* Card: slightly lighter dark */
+  --card: #0f0d1a;
+  --card-foreground: #f5f3ff;
+
+  --popover: #0f0d1a;
+  --popover-foreground: #f5f3ff;
+
+  /* Primary: vibrant purple */
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+
+  /* Secondary: deep purple */
+  --secondary: #1a1030;
+  --secondary-foreground: #c4b5fd;
+
+  /* Muted: dark with purple-grey */
+  --muted: #14112a;
+  --muted-foreground: #a78bfa;
+
+  /* Accent: soft purple */
+  --accent: #2d1b4e;
+  --accent-foreground: #c4b5fd;
+
+  /* Destructive */
+  --destructive: #dc2626;
+
+  --border: #1e1a3d;
+  --input: #1e1a3d;
+  --ring: #8b5cf6;
+
+  --chart-1: #8b5cf6;
+  --chart-2: #a78bfa;
+  --chart-3: #7c3aed;
+  --chart-4: #c4b5fd;
+  --chart-5: #6d28d9;
+
+  --sidebar: #0a0814;
+  --sidebar-foreground: #f5f3ff;
+  --sidebar-primary: #8b5cf6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e1a3d;
+  --sidebar-accent-foreground: #c4b5fd;
+  --sidebar-border: #1e1a3d;
+  --sidebar-ring: #8b5cf6;
+
+  /* Custom gradient properties — Purple Only */
+  --gradient-brand: linear-gradient(135deg, #c084fc 0%, #8b5cf6 50%, #6d28d9 100%);
+  --gradient-soft-glow: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%);
+  --gradient-hero: linear-gradient(180deg, #08080f 0%, #12082e 40%, #0a061e 100%);
+
+  /* Glow effects */
+  --glow-primary: 0 0 40px rgba(139, 92, 246, 0.3);
+  --glow-deep: 0 0 40px rgba(124, 58, 237, 0.3);
+  --glow-soft: 0 0 80px rgba(139, 92, 246, 0.1), 0 0 80px rgba(124, 58, 237, 0.1);
+
+  /* Typography */
+  --font-display: var(--font-cairo), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-cairo), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Dark variant */
+.dark {
+  --background: #08080f;
+  --foreground: #f5f3ff;
+  --card: #0f0d1a;
+  --card-foreground: #f5f3ff;
+  --popover: #0f0d1a;
+  --popover-foreground: #f5f3ff;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1030;
+  --secondary-foreground: #c4b5fd;
+  --muted: #14112a;
+  --muted-foreground: #a78bfa;
+  --accent: #2d1b4e;
+  --accent-foreground: #c4b5fd;
+  --destructive: #dc2626;
+  --border: #1e1a3d;
+  --input: #1e1a3d;
+  --ring: #8b5cf6;
+}
+
+/* ============================================
+   BASE LAYER
+   ============================================ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #08080f;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(139, 92, 246, 0.35);
+    color: #ffffff;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR — Thin Purple Accent
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6, #6d28d9);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a78bfa, #7c3aed);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8b5cf6 #08080f;
+}
+
+/* ============================================
+   RTL SUPPORT
+   ============================================ */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="ltr"] {
+  text-align: left;
+}
+
+/* ============================================
+   GLOW / BLUR UTILITY CLASSES
+   ============================================ */
+.glow-primary {
+  box-shadow: var(--glow-primary);
+}
+
+.glow-deep {
+  box-shadow: var(--glow-deep);
+}
+
+.glow-soft {
+  box-shadow: var(--glow-soft);
+}
+
+.text-glow-primary {
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 40px rgba(139, 92, 246, 0.3);
+}
+
+.text-glow-deep {
+  text-shadow: 0 0 20px rgba(124, 58, 237, 0.5), 0 0 40px rgba(124, 58, 237, 0.3);
+}
+
+.blur-glow {
+  position: relative;
+}
+
+.blur-glow::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================
+   GRADIENT UTILITIES
+   ============================================ */
+.bg-gradient-brand {
+  background: var(--gradient-brand);
+}
+
+.bg-gradient-soft {
+  background: var(--gradient-soft-glow);
+}
+
+.bg-gradient-hero {
+  background: var(--gradient-hero);
+}
+
+.text-gradient-brand {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   ANIMATION KEYFRAMES
+   ============================================ */
+@keyframes splash-flower-draw {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes splash-text-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(10px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes splash-fade-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.4), 0 0 60px rgba(124, 58, 237, 0.2);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================
+   LUXURY TYPOGRAPHY
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ============================================
+   DECORATIVE ELEMENTS
+   ============================================ */
+.decorative-dots {
+  background-image: radial-gradient(rgba(139, 92, 246, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.decorative-grid {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ============================================
+   OVERLAY / GLASS EFFECTS
+   ============================================ */
+.glass-dark {
+  background: rgba(8, 8, 15, 0.7);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.glass-subtle {
+  background: rgba(8, 8, 15, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.08);
+}
+
+/* ============================================
+   ARABIC FONT ADJUSTMENTS
+   ============================================ */
+[dir="rtl"] .font-display {
+  font-feature-settings: "ss01", "ss02";
+}
+
+/* ============================================
+   HOVER UNDERLINE ANIMATION
+   ============================================ */
+.hover-underline {
+  position: relative;
+}
+
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-brand);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+[dir="rtl"] .hover-underline::after {
+  transform-origin: center;
+}
+
+.hover-underline:hover::after,
+.hover-underline.active::after {
+  transform: scaleX(1);
+}
