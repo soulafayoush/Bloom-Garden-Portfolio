@@ -119,7 +119,7 @@ export default function Navbar() {
                 size="icon"
                 onClick={toggleLanguage}
                 className="rounded-full"
-                aria-label="Toggle language"
+                aria-label={locale === 'ar' ? 'تبديل اللغة' : 'Toggle language'}
               >
                 <Globe className="size-5" />
               </Button>
@@ -132,7 +132,7 @@ export default function Navbar() {
                   variant="ghost"
                   size="icon"
                   className="xl:hidden rounded-full"
-                  aria-label="Open menu"
+                  aria-label={locale === 'ar' ? 'فتح القائمة' : 'Open menu'}
                 >
                   <Menu className="size-5" />
                 </Button>

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SplashScreen from "@/components/layout/SplashScreen";
+import AIAssistant from "@/components/layout/AIAssistant";
 import { usePageStore } from "@/store/usePageStore";
 import { useLanguageStore } from "@/store/useLanguageStore";
 
@@ -79,6 +80,7 @@ export default function BloomGardenApp() {
         <PageRenderer />
       </div>
       <Footer />
+      <AIAssistant />
     </div>
   );
 }

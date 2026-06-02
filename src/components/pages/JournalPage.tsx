@@ -2,7 +2,8 @@
 
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, ArrowRight, Clock, Tag, Calendar } from "lucide-react";
+import { BookOpen, ArrowRight, Clock, Calendar, ChevronLeft } from "lucide-react";
+import { usePageStore } from "@/store/usePageStore";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguageStore } from "@/store/useLanguageStore";
@@ -43,21 +44,72 @@ export default function JournalPage() {
 
   return (
     <div className="space-y-0">
-      {/* Hero */}
-      <section className="relative py-24 lg:py-36 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a1a] via-[#1a0a2e] to-[#0a0a1a]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.15),transparent_50%)]" />
+      {/* Compact Section Header */}
+      <section className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a0a1a, #1a0a2e, #0a0a1a)' }}>
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 opacity-30" style={{
+          background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 50%, #8b5cf6 100%)',
+          backgroundSize: '200% 200%',
+          animation: 'gradientShift 8s ease infinite'
+        }} />
+        {/* Floating dots */}
+        <div className="absolute top-6 left-[15%] w-2 h-2 rounded-full bg-purple-400/50" style={{ animation: 'floatingDot 4s ease-in-out infinite' }} />
+        <div className="absolute top-16 right-[22%] w-1.5 h-1.5 rounded-full bg-purple-300/40" style={{ animation: 'floatingDotAlt 5s ease-in-out infinite 1s' }} />
+        <div className="absolute bottom-10 left-[30%] w-2.5 h-2.5 rounded-full bg-violet-400/30" style={{ animation: 'floatingDot 6s ease-in-out infinite 0.5s' }} />
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <BookOpen className="size-12 text-violet-400 mx-auto mb-6" />
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
-              {t(locale, "journal.title")}
-            </h1>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
-              {t(locale, "journal.subtitle")}
-            </p>
-          </motion.div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-sm text-white/40 mb-6">
+            <button onClick={() => { usePageStore.getState().setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-primary transition-colors">
+              {locale === 'ar' ? 'الرئيسية' : 'Home'}
+            </button>
+            <ChevronLeft className="size-3" />
+            <span className="text-white/70">{t(locale, 'journal.title')}</span>
+          </nav>
+
+          {/* Title row with icon */}
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+              <BookOpen className="size-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                {t(locale, 'journal.title')}
+              </h1>
+              <p className="text-sm text-white/50 mt-1">{t(locale, 'journal.subtitle')}</p>
+            </div>
+          </div>
+
+          {/* Latest articles thumbnails strip */}
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+            {blogPosts.slice(0, 3).map((post) => (
+              <div
+                key={post.id}
+                className="group relative flex-shrink-0 w-48 sm:w-60 rounded-xl overflow-hidden cursor-pointer"
+              >
+                <div
+                  className="aspect-[16/10] bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  style={{ backgroundImage: `url(${post.image})` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 inset-x-0 p-3">
+                  <p className="text-white text-sm font-semibold line-clamp-2">
+                    {locale === 'ar' && post.titleAr ? post.titleAr : post.title}
+                  </p>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className="text-white/40 text-[10px] flex items-center gap-1">
+                      <Clock className="size-3" />
+                      {post.readTime}
+                    </span>
+                    <span className="text-white/40 text-[10px] flex items-center gap-1">
+                      <Calendar className="size-3" />
+                      {post.date}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -132,10 +184,10 @@ export default function JournalPage() {
                             </span>
                           </div>
                           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-3 leading-tight max-w-3xl">
-                            {featured.title}
+                            {locale === "ar" && featured.titleAr ? featured.titleAr : featured.title}
                           </h2>
                           <p className="text-white/60 text-sm sm:text-base max-w-2xl mb-4 line-clamp-2">
-                            {featured.excerpt}
+                            {locale === "ar" && featured.excerptAr ? featured.excerptAr : featured.excerpt}
                           </p>
                           <div className="inline-flex items-center gap-2 text-violet-300 text-sm font-medium group-hover:gap-3 transition-all">
                             {t(locale, "editorial.readMore")}
@@ -186,10 +238,10 @@ export default function JournalPage() {
                             </div>
 
                             <h3 className="text-lg lg:text-xl font-bold text-foreground mb-2 leading-tight group-hover:text-primary transition-colors duration-300">
-                              {post.title}
+                              {locale === "ar" && post.titleAr ? post.titleAr : post.title}
                             </h3>
                             <p className="text-muted-foreground text-sm line-clamp-2 mb-4">
-                              {post.excerpt}
+                              {locale === "ar" && post.excerptAr ? post.excerptAr : post.excerpt}
                             </p>
 
                             <div className="flex items-center gap-2 text-primary text-sm font-medium group-hover:gap-3 transition-all">

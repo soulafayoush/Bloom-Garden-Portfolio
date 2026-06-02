@@ -48,15 +48,18 @@ export interface Service {
   title: string;
   titleAr?: string;
   description: string;
+  descriptionAr?: string;
   image?: string;
   icon: string;
   features: string[];
+  featuresAr?: string[];
   price: string;
 }
 
 export interface Testimonial {
   id: string;
   name: string;
+  nameAr?: string;
   avatar: string;
   rating: number;
   comment: string;

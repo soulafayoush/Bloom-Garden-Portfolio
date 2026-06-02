@@ -9,7 +9,9 @@ import {
   Check,
   Sparkles,
   Layers,
+  ChevronLeft,
 } from "lucide-react";
+import { usePageStore } from "@/store/usePageStore";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguageStore } from "@/store/useLanguageStore";
@@ -61,7 +63,7 @@ const caseStudies: CaseStudy[] = [
       ar: "تنسيق زهري لعلامة أزياء رائدة خلال حفل إطلاق مجموعتها الجديدة",
       en: "Floral arrangement for a leading fashion brand during their new collection launch",
     },
-    image: "/images/case-study-corporate.jpg",
+    image: "/images/event-decor.jpg",
     concept: {
       ar: "المفهوم تصوري مستوحى من هوية العلامة التجارية — أناقة مينيمالية مع لمسات من الألوان الداكنة الفاخرة.",
       en: "A conceptual design inspired by the brand identity — minimalist elegance with touches of dark luxury colors.",
@@ -87,7 +89,7 @@ const caseStudies: CaseStudy[] = [
       ar: "تحويل حديقة خاصة إلى واحة خضراء مزهرية على مدار الفصول",
       en: "Transforming a private garden into a year-round blooming green oasis",
     },
-    image: "/images/event-decor.jpg",
+    image: "/images/arrangement-1.jpg",
     concept: {
       ar: "خلق مساحة خارجية تنبض بالحياة كل يوم، حيث تتجلى الطبيعة في أبهى صورها أمام باب المنزل.",
       en: "Creating an outdoor space that pulses with life every day, where nature manifests in its most beautiful form at the doorstep.",
@@ -113,7 +115,7 @@ const caseStudies: CaseStudy[] = [
       ar: "تصميم زهري مميز لحفل تخرج جامعي في أجواء احتفالية فريدة",
       en: "A distinctive floral design for a university graduation in a unique celebratory atmosphere",
     },
-    image: "/images/arrangement-1.jpg",
+    image: "/images/mixed-bouquet.jpg",
     concept: {
       ar: "الاحتفال بالإنجاز بمزيج من الألوان المبهجة والزهور الموسمية تعبّق عن الفخر والأمل.",
       en: "Celebrating achievement with a mix of vibrant colors and seasonal flowers expressing pride and hope.",
@@ -147,21 +149,66 @@ export default function CaseStudiesPage() {
 
   return (
     <div className="space-y-0">
-      {/* Hero */}
-      <section className="relative py-24 lg:py-36 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a1a] via-[#1a0a2e] to-[#0a0a1a]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(139,92,246,0.2),transparent_50%)]" />
+      {/* Compact Section Header */}
+      <section className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a0a1a, #1a0a2e, #0a0a1a)' }}>
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 opacity-30" style={{
+          background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 50%, #8b5cf6 100%)',
+          backgroundSize: '200% 200%',
+          animation: 'gradientShift 8s ease infinite'
+        }} />
+        {/* Floating dots */}
+        <div className="absolute top-6 left-[18%] w-2 h-2 rounded-full bg-purple-400/50" style={{ animation: 'floatingDot 4s ease-in-out infinite' }} />
+        <div className="absolute top-14 right-[25%] w-1.5 h-1.5 rounded-full bg-purple-300/40" style={{ animation: 'floatingDotAlt 5s ease-in-out infinite 1s' }} />
+        <div className="absolute bottom-8 left-[40%] w-2.5 h-2.5 rounded-full bg-violet-400/30" style={{ animation: 'floatingDot 6s ease-in-out infinite 0.5s' }} />
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <Briefcase className="size-12 text-violet-400 mx-auto mb-6" />
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
-              {t(locale, "caseStudies.title")}
-            </h1>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
-              {t(locale, "caseStudies.subtitle")}
-            </p>
-          </motion.div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-sm text-white/40 mb-6">
+            <button onClick={() => { usePageStore.getState().setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-primary transition-colors">
+              {locale === 'ar' ? 'الرئيسية' : 'Home'}
+            </button>
+            <ChevronLeft className="size-3" />
+            <span className="text-white/70">{t(locale, 'caseStudies.title')}</span>
+          </nav>
+
+          {/* Title row with icon */}
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+              <Briefcase className="size-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                {t(locale, 'caseStudies.title')}
+              </h1>
+              <p className="text-sm text-white/50 mt-1">{t(locale, 'caseStudies.subtitle')}</p>
+            </div>
+          </div>
+
+          {/* Case study thumbnails strip */}
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+            {caseStudies.map((cs) => (
+              <div
+                key={cs.id}
+                className="group relative flex-shrink-0 w-48 sm:w-56 rounded-xl overflow-hidden cursor-pointer"
+                onClick={() => setSelectedCase(cs)}
+              >
+                <div
+                  className="aspect-[16/9] bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  style={{ backgroundImage: `url(${cs.image})` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                <div className="absolute bottom-0 inset-x-0 p-3">
+                  <p className="text-white text-sm font-semibold truncate">
+                    {locale === 'ar' ? cs.title.ar : cs.title.en}
+                  </p>
+                  <p className="text-white/50 text-xs truncate">
+                    {locale === 'ar' ? cs.subtitle.ar : cs.subtitle.en}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

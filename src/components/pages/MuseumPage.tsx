@@ -2,7 +2,8 @@
 
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Flower2, X, BookOpen, ChevronDown } from "lucide-react";
+import { Flower2, X, BookOpen, ChevronDown, ChevronLeft } from "lucide-react";
+import { usePageStore } from "@/store/usePageStore";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -38,56 +39,56 @@ const storyData: Record<string, { concept: { ar: string; en: string }; materials
       ar: "تصميم كلاسيكي يحتفي بالجمال الأبدي للورد الأحمر. كل وردة اختيرت بعناية فائقة لتعكس عمق المشاعر الإنسانية، مرتبة في تناغم يوحي بالدفء والحميمية.",
       en: "A classic design celebrating the eternal beauty of red roses. Each rose was carefully selected to reflect the depth of human emotions, arranged in harmony that evokes warmth and intimacy.",
     },
-    materials: ["ورد أحمر", "ورق حرير", "شريطة ساتان", "أوراق خضراء", "Red Rose", "Silk Paper", "Satin Ribbon", "Greenery"],
+    materials: { ar: ["ورد أحمر", "ورق حرير", "شريطة ساتان", "أوراق خضراء"], en: ["Red Rose", "Silk Paper", "Satin Ribbon", "Greenery"] },
   },
   "prod-2": {
     concept: {
       ar: "باقة عروس فاتنة تجمع بين البياض النقي والأناقة المطلقة. صُممت لتكون التاج الزهري لأجمل يوم في حياة العروس.",
       en: "A stunning bridal bouquet combining pure white and absolute elegance. Designed to be the floral crown for the most beautiful day in a bride's life.",
     },
-    materials: ["بيوني أبيض", "ورد حدائق", "رانونكولوس", "خضرة متدلية", "شريطة حرير", "White Peonies", "Garden Roses", "Ranunculus", "Trailing Greenery", "Silk Ribbon"],
+    materials: { ar: ["بيوني أبيض", "ورد حدائق", "رانونكولوس", "خضرة متدلية", "شريطة حرير"], en: ["White Peonies", "Garden Roses", "Ranunculus", "Trailing Greenery", "Silk Ribbon"] },
   },
   "prod-3": {
     concept: {
       ar: "باقة بهجة الربيع بلمسات الوردي الرقيقة. كل زنقة تحكي عن عودة الحياة والأمل مع كل فصل جديد.",
       en: "A bouquet of spring joy with delicate pink touches. Each tulip tells of the return of life and hope with every new season.",
     },
-    materials: ["زنابق وردية", "ماء منعش", "فازة شفافة", "Pink Tulips", "Fresh Water", "Clear Vase"],
+    materials: { ar: ["زنابق وردية", "ماء منعش", "فازة شفافة"], en: ["Pink Tulips", "Fresh Water", "Clear Vase"] },
   },
   "prod-4": {
     concept: {
       ar: "ترتيب راقٍ يجسد النقاء والرقي. زنابق البيضاء تعبّق عن الراحة والسلام بعبقها الآسر.",
       en: "An elegant arrangement embodying purity and sophistication. White lilies express comfort and peace with their captivating fragrance.",
     },
-    materials: ["زنابق بيضاء شرقية", "خضرة خصبة", "خشب الزان", "White Oriental Lilies", "Lush Foliage", "Beech Wood"],
+    materials: { ar: ["زنابق بيضاء شرقية", "خضرة خصبة", "خشب الزان"], en: ["White Oriental Lilies", "Lush Foliage", "Beech Wood"] },
   },
   "prod-5": {
     concept: {
       ar: "عرض فاخر يجمع بين الإكسوتيك والرقي. أوركيد فالاينوبسيس في أصيص سيراميك أنيق.",
       en: "A luxurious display combining the exotic and the refined. Phalaenopsis orchids in an elegant ceramic pot.",
     },
-    materials: ["أوركيد فالاينوبسيس", "أصيص سيراميك", "طحالب طبيعية", "Phalaenopsis Orchid", "Ceramic Pot", "Natural Moss"],
+    materials: { ar: ["أوركيد فالاينوبسيس", "أصيص سيراميك", "طحالب طبيعية"], en: ["Phalaenopsis Orchid", "Ceramic Pot", "Natural Moss"] },
   },
   "prod-6": {
     concept: {
       ar: "باقة نشاط وبهجة تجمع ألوان الربيع في تناغم مبتهج. مثل حديقة صغيرة تنبض بالحياة.",
       en: "A vibrant bouquet bringing spring colors together in joyful harmony. Like a small garden pulsing with life.",
     },
-    materials: ["أقحوان", "قرنفل", "ورد سبراي", "ورق كرافت", "شريطة ساتان", "Daisies", "Carnations", "Spray Roses", "Kraft Paper", "Satin Bow"],
+    materials: { ar: ["أقحوان", "قرنفل", "ورد سبراي", "ورق كرافت", "شريطة ساتان"], en: ["Daisies", "Carnations", "Spray Roses", "Kraft Paper", "Satin Bow"] },
   },
   "prod-7": {
     concept: {
       ar: "باقة هدوء وسكينة مستوحاة من حقول اللافندر الفرنسية. عطرها المُرخي يحوّل أي مكان إلى واحة من الهدوء.",
       en: "A bouquet of calm and serenity inspired by French lavender fields. Its soothing fragrance transforms any space into an oasis of tranquility.",
     },
-    materials: ["لافندر فرنسي", "ليمونيوم بنفسجي", "ستاتيس أبيض", "French Lavender", "Purple Limonium", "White Statice"],
+    materials: { ar: ["لافندر فرنسي", "ليمونيوم بنفسجي", "ستاتيس أبيض"], en: ["French Lavender", "Purple Limonium", "White Statice"] },
   },
   "prod-8": {
     concept: {
       ar: "هدية فاخرة تدوم طوال العام. ورود محفوظة بعناية في صندوق مخملي — تحفة فنية من الزهور الخالدة.",
       en: "A luxury gift that lasts all year. Carefully preserved roses in a velvet box — a masterpiece of eternal flowers.",
     },
-    materials: ["ورد محفظ", "صندوق مخملي", "ذهب مزخرف", "ورق حريري", "Preserved Roses", "Velvet Box", "Decorated Gold", "Silk Paper"],
+    materials: { ar: ["ورد محفوظ", "صندوق مخملي", "ذهب مزخرف", "ورق حريري"], en: ["Preserved Roses", "Velvet Box", "Decorated Gold", "Silk Paper"] },
   },
 };
 
@@ -131,25 +132,66 @@ export default function MuseumPage() {
 
   return (
     <div className="space-y-0">
-      {/* Hero */}
-      <section className="relative py-24 lg:py-36 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a1a] via-[#1a0a2e] to-[#0d0a1a]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.2),transparent_60%)]" />
+      {/* Compact Section Header */}
+      <section className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a0a1a, #1a0a2e, #0a0a1a)' }}>
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 opacity-30" style={{
+          background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 50%, #8b5cf6 100%)',
+          backgroundSize: '200% 200%',
+          animation: 'gradientShift 8s ease infinite'
+        }} />
+        {/* Floating dots */}
+        <div className="absolute top-6 right-[15%] w-2 h-2 rounded-full bg-purple-400/50" style={{ animation: 'floatingDot 4s ease-in-out infinite' }} />
+        <div className="absolute top-16 left-[10%] w-1.5 h-1.5 rounded-full bg-purple-300/40" style={{ animation: 'floatingDotAlt 5s ease-in-out infinite 1s' }} />
+        <div className="absolute bottom-8 right-[30%] w-2.5 h-2.5 rounded-full bg-violet-400/30" style={{ animation: 'floatingDot 6s ease-in-out infinite 0.5s' }} />
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <Flower2 className="size-12 text-violet-400 mx-auto mb-6" />
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
-              {t(locale, "museum.title")}
-            </h1>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
-              {t(locale, "museum.subtitle")}
-            </p>
-          </motion.div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-sm text-white/40 mb-6">
+            <button onClick={() => { usePageStore.getState().setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-primary transition-colors">
+              {locale === 'ar' ? 'الرئيسية' : 'Home'}
+            </button>
+            <ChevronLeft className="size-3" />
+            <span className="text-white/70">{t(locale, 'museum.title')}</span>
+          </nav>
+
+          {/* Title row with icon */}
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+              <Flower2 className="size-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                {t(locale, 'museum.title')}
+              </h1>
+              <p className="text-sm text-white/50 mt-1">{t(locale, 'museum.subtitle')}</p>
+            </div>
+          </div>
+
+          {/* Featured gallery strip */}
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+            {products.slice(0, 4).map((product) => (
+              <div
+                key={product.id}
+                className="group relative flex-shrink-0 w-40 sm:w-48 rounded-xl overflow-hidden cursor-pointer"
+                onClick={() => setSelectedProduct(product)}
+              >
+                <div
+                  className="aspect-[3/4] bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  style={{ backgroundImage: `url(${product.images[0]})` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 inset-x-0 p-3">
+                  <p className="text-white text-sm font-semibold truncate">
+                    {locale === 'ar' && product.nameAr ? product.nameAr : product.name}
+                  </p>
+                  <p className="text-white/50 text-xs truncate">
+                    {locale === 'ar' && product.categoryAr ? product.categoryAr : product.category}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -260,10 +302,10 @@ export default function MuseumPage() {
                     {/* Bottom info */}
                     <div className="absolute bottom-0 inset-x-0 p-5">
                       <h3 className="text-lg font-bold text-white mb-1">
-                        {product.name}
+                        {locale === "ar" && product.nameAr ? product.nameAr : product.name}
                       </h3>
                       <p className="text-white/60 text-sm line-clamp-2">
-                        {product.shortDescription}
+                        {locale === "ar" && product.shortDescriptionAr ? product.shortDescriptionAr : product.shortDescription}
                       </p>
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {product.tags.slice(0, 3).map((tag) => (
@@ -301,7 +343,7 @@ export default function MuseumPage() {
       <Dialog open={!!selectedProduct} onOpenChange={() => setSelectedProduct(null)}>
         <DialogContent className="max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-[#0a0a1a] border-white/10 text-white p-0">
           <DialogTitle className="sr-only">
-            {selectedProduct?.name || "Story"}
+            {selectedProduct ? (locale === "ar" && selectedProduct.nameAr ? selectedProduct.nameAr : selectedProduct.name) : (locale === "ar" ? "القصة" : "Story")}
           </DialogTitle>
           {selectedProduct && (
             <div className="relative">
@@ -321,9 +363,9 @@ export default function MuseumPage() {
 
               <div className="p-6 lg:p-8 -mt-16 relative z-10">
                 <h2 className="text-2xl lg:text-3xl font-bold text-white mb-2">
-                  {selectedProduct.name}
+                  {locale === "ar" && selectedProduct.nameAr ? selectedProduct.nameAr : selectedProduct.name}
                 </h2>
-                <p className="text-white/50 text-sm mb-6">{selectedProduct.category}</p>
+                <p className="text-white/50 text-sm mb-6">{locale === "ar" && selectedProduct.categoryAr ? selectedProduct.categoryAr : selectedProduct.category}</p>
 
                 {storyData[selectedProduct.id] && (
                   <>
@@ -344,20 +386,14 @@ export default function MuseumPage() {
                         {t(locale, "museum.story.materials")}
                       </h3>
                       <div className="flex flex-wrap gap-2">
-                        {storyData[selectedProduct.id].materials.map((mat, idx) => {
-                          const isAr = locale === "ar";
-                          const arMaterials = storyData[selectedProduct.id].materials.ar;
-                          if (!isAr && idx < arMaterials.length) return null;
-                          if (isAr && idx >= arMaterials.length) return null;
-                          return (
-                            <span
-                              key={idx}
-                              className="px-3 py-1.5 rounded-full bg-white/10 text-white/70 text-sm border border-white/10"
-                            >
-                              {mat}
-                            </span>
-                          );
-                        }).filter(Boolean)}
+                        {(locale === "ar" ? storyData[selectedProduct.id].materials.ar : storyData[selectedProduct.id].materials.en).map((mat, idx) => (
+                          <span
+                            key={idx}
+                            className="px-3 py-1.5 rounded-full bg-white/10 text-white/70 text-sm border border-white/10"
+                          >
+                            {mat}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   </>

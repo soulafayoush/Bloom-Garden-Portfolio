@@ -10,7 +10,10 @@ import {
   Instagram,
   Facebook,
   Heart,
+  ChevronLeft,
+  Phone,
 } from "lucide-react";
+import { usePageStore } from "@/store/usePageStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -54,21 +57,68 @@ export default function ContactPage() {
 
   return (
     <div className="space-y-0">
-      {/* Hero */}
-      <section className="relative py-24 lg:py-36 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a1a] via-[#1a0a2e] to-[#0a0a1a]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.2),transparent_60%)]" />
+      {/* Compact Section Header */}
+      <section className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a0a1a, #1a0a2e, #0a0a1a)' }}>
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 opacity-30" style={{
+          background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 50%, #8b5cf6 100%)',
+          backgroundSize: '200% 200%',
+          animation: 'gradientShift 8s ease infinite'
+        }} />
+        {/* Floating dots */}
+        <div className="absolute top-8 right-[18%] w-2 h-2 rounded-full bg-purple-400/50" style={{ animation: 'floatingDot 4s ease-in-out infinite' }} />
+        <div className="absolute top-20 left-[12%] w-1.5 h-1.5 rounded-full bg-purple-300/40" style={{ animation: 'floatingDotAlt 5s ease-in-out infinite 1s' }} />
+        <div className="absolute bottom-6 right-[40%] w-2.5 h-2.5 rounded-full bg-violet-400/30" style={{ animation: 'floatingDot 6s ease-in-out infinite 0.5s' }} />
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <Mail className="size-12 text-violet-400 mx-auto mb-6" />
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
-              {t(locale, "contact.title")}
-            </h1>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
-              {t(locale, "contact.subtitle")}
-            </p>
-          </motion.div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-sm text-white/40 mb-6">
+            <button onClick={() => { usePageStore.getState().setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-primary transition-colors">
+              {locale === 'ar' ? 'الرئيسية' : 'Home'}
+            </button>
+            <ChevronLeft className="size-3" />
+            <span className="text-white/70">{t(locale, 'contact.title')}</span>
+          </nav>
+
+          {/* Title row with icon */}
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+              <Mail className="size-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                {t(locale, 'contact.title')}
+              </h1>
+              <p className="text-sm text-white/50 mt-1">{t(locale, 'contact.subtitle')}</p>
+            </div>
+          </div>
+
+          {/* Contact info cards strip */}
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+            {[
+              { icon: Phone, label: locale === 'ar' ? 'الهاتف' : 'Phone', value: PHONE },
+              { icon: Mail, label: locale === 'ar' ? 'البريد الإلكتروني' : 'Email', value: EMAIL },
+              { icon: MapPin, label: locale === 'ar' ? 'الموقع' : 'Location', value: ADDRESS },
+              { icon: Clock, label: locale === 'ar' ? 'ساعات العمل' : 'Hours', value: locale === 'ar' ? '٨:٠٠ ص - ١٠:٠٠ م' : WORKING_HOURS.weekdays },
+            ].map((item) => {
+              const IconComp = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="flex-shrink-0 flex items-center gap-3 px-5 py-3 rounded-xl"
+                  style={{ background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.12)' }}
+                >
+                  <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
+                    <IconComp className="size-4 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-white/50 text-[10px]">{item.label}</p>
+                    <p className="text-white text-sm font-medium">{item.value}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -108,7 +158,7 @@ export default function ContactPage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
-                        {t(locale, "contact.name")}
+                        {t(locale, "contact.formName")}
                       </label>
                       <Input
                         value={formData.name}
@@ -125,7 +175,7 @@ export default function ContactPage() {
 
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
-                        {t(locale, "contact.email")}
+                        {t(locale, "contact.formEmail")}
                       </label>
                       <Input
                         type="email"
@@ -145,7 +195,7 @@ export default function ContactPage() {
 
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
-                        {t(locale, "contact.message")}
+                        {t(locale, "contact.formMessage")}
                       </label>
                       <Textarea
                         value={formData.message}
@@ -169,7 +219,7 @@ export default function ContactPage() {
                       className="w-full rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white hover:from-violet-600 hover:to-purple-700 py-6 text-base shadow-lg shadow-violet-500/20"
                     >
                       <Send className={`size-5 ${locale === "ar" ? "ms-2" : "me-2"}`} />
-                      {t(locale, "contact.send")}
+                      {t(locale, "contact.formSend")}
                     </Button>
                   </form>
                 )}
@@ -185,7 +235,7 @@ export default function ContactPage() {
               {/* Info Cards */}
               <div className="bg-card rounded-3xl border border-border p-6">
                 <h3 className="text-lg font-bold text-foreground mb-6">
-                  {t(locale, "contact.info.title")}
+                  {locale === "ar" ? "معلومات التواصل" : "Contact Information"}
                 </h3>
 
                 <div className="space-y-5">
@@ -222,7 +272,7 @@ export default function ContactPage() {
                         {t(locale, "contact.info.hours")}
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        {WORKING_HOURS.weekdays}
+                        {locale === "ar" ? "٨:٠٠ ص - ١٠:٠٠ م" : WORKING_HOURS.weekdays}
                       </p>
                     </div>
                   </div>
@@ -247,7 +297,7 @@ export default function ContactPage() {
               {/* Social Links */}
               <div className="bg-card rounded-3xl border border-border p-6">
                 <h3 className="text-lg font-bold text-foreground mb-4">
-                  {t(locale, "contact.social")}
+                  {locale === "ar" ? "تابعونا" : "Follow Us"}
                 </h3>
                 <div className="flex gap-3">
                   {SOCIAL_LINKS.map((social) => (

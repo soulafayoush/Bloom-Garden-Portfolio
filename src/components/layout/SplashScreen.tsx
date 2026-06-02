@@ -2,11 +2,13 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLanguageStore } from '@/store/useLanguageStore';
 
 const SPLASH_DURATION = 3000;
 const SESSION_KEY = 'bloom-splash-seen';
 
 function SplashContent({ onDone }: { onDone: () => void }) {
+  const { locale } = useLanguageStore();
   const [phase, setPhase] = useState<'flower' | 'text' | 'exit'>('flower');
 
   useEffect(() => {
@@ -177,7 +179,7 @@ function SplashContent({ onDone }: { onDone: () => void }) {
             backgroundClip: 'text',
           }}
         >
-          Bloom Garden
+          {locale === 'ar' ? 'حديقة بلوم' : 'Bloom Garden'}
         </h1>
         <motion.p
           className="mt-3 text-sm sm:text-base tracking-[0.3em] uppercase"
@@ -186,7 +188,7 @@ function SplashContent({ onDone }: { onDone: () => void }) {
           animate={phase !== 'exit' ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.6, delay: 1.8 }}
         >
-          Floral Artistry
+          {locale === 'ar' ? 'فن تنسيق الزهور' : 'Floral Artistry'}
         </motion.p>
       </motion.div>
 

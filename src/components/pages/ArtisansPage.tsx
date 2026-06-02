@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Users, Flower2, Sparkles } from "lucide-react";
+import { Users, Flower2, Sparkles, ChevronLeft } from "lucide-react";
+import { usePageStore } from "@/store/usePageStore";
 import { Badge } from "@/components/ui/badge";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { t } from "@/lib/i18n";
@@ -57,21 +58,62 @@ export default function ArtisansPage() {
 
   return (
     <div className="space-y-0">
-      {/* Hero */}
-      <section className="relative py-24 lg:py-36 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a1a] via-[#1a0a2e] to-[#0a0a1a]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(139,92,246,0.15),transparent_50%)]" />
+      {/* Compact Section Header */}
+      <section className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a0a1a, #1a0a2e, #0a0a1a)' }}>
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 opacity-30" style={{
+          background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 50%, #8b5cf6 100%)',
+          backgroundSize: '200% 200%',
+          animation: 'gradientShift 8s ease infinite'
+        }} />
+        {/* Floating dots */}
+        <div className="absolute top-8 right-[20%] w-2 h-2 rounded-full bg-purple-400/50" style={{ animation: 'floatingDot 4s ease-in-out infinite' }} />
+        <div className="absolute top-18 left-[8%] w-1.5 h-1.5 rounded-full bg-purple-300/40" style={{ animation: 'floatingDotAlt 5s ease-in-out infinite 1s' }} />
+        <div className="absolute bottom-6 right-[35%] w-2.5 h-2.5 rounded-full bg-violet-400/30" style={{ animation: 'floatingDot 6s ease-in-out infinite 0.5s' }} />
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <Users className="size-12 text-violet-400 mx-auto mb-6" />
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
-              {t(locale, "artisans.title")}
-            </h1>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
-              {t(locale, "artisans.subtitle")}
-            </p>
-          </motion.div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-sm text-white/40 mb-6">
+            <button onClick={() => { usePageStore.getState().setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-primary transition-colors">
+              {locale === 'ar' ? 'الرئيسية' : 'Home'}
+            </button>
+            <ChevronLeft className="size-3" />
+            <span className="text-white/70">{t(locale, 'artisans.title')}</span>
+          </nav>
+
+          {/* Title row with icon */}
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+              <Users className="size-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                {t(locale, 'artisans.title')}
+              </h1>
+              <p className="text-sm text-white/50 mt-1">{t(locale, 'artisans.subtitle')}</p>
+            </div>
+          </div>
+
+          {/* Team member avatars strip */}
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+            {teamMembers.map((member) => (
+              <div
+                key={member.id}
+                className="group flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer"
+              >
+                <div
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cover bg-center border-2 border-primary/30 group-hover:border-primary transition-colors duration-300"
+                  style={{ backgroundImage: `url(${member.image})` }}
+                />
+                <p className="text-white text-xs sm:text-sm font-medium text-center max-w-24">
+                  {locale === 'ar' && member.nameAr ? member.nameAr : member.name}
+                </p>
+                <p className="text-white/40 text-[10px] sm:text-xs text-center max-w-28">
+                  {locale === 'ar' && member.roleAr ? member.roleAr : member.role}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -121,18 +163,10 @@ export default function ArtisansPage() {
                       transition={{ duration: 0.5, delay: 0.2 }}
                     >
                       <h2 className="text-3xl lg:text-5xl font-bold text-white mb-3 leading-tight">
-                        {member.name}
+                        {locale === "ar" && member.nameAr ? member.nameAr : member.name}
                       </h2>
                       <p className="text-violet-300 text-lg mb-6 font-medium">
-                        {locale === "ar"
-                          ? member.role === "Founder & Owner"
-                            ? "المؤسسة والمديرة"
-                            : member.role === "Head Florist"
-                            ? "أخصائية الأزهار الرئيسية"
-                            : member.role === "Event & Wedding Designer"
-                            ? "مصممة الأحداث والأعراس"
-                            : "مديرة التوصيل واللوجستيات"
-                          : member.role}
+                        {locale === "ar" && member.roleAr ? member.roleAr : member.role}
                       </p>
 
                       {/* Poetic bio */}

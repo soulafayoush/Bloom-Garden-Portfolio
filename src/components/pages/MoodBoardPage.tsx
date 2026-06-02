@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Palette, Sparkles, Eye, Camera, Layers } from "lucide-react";
+import { Palette, Sparkles, Eye, Camera, Layers, ChevronLeft } from "lucide-react";
+import { usePageStore } from "@/store/usePageStore";
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { t } from "@/lib/i18n";
 import { products } from "@/data/products";
@@ -41,12 +42,12 @@ const colorPalettes = [
 ];
 
 const macroShots = [
-  { id: "m-1", src: "/images/macro-pink.jpg", alt: "Macro pink petals", size: "large" },
-  { id: "m-2", src: "/images/macro-purple.jpg", alt: "Macro purple bloom", size: "medium" },
-  { id: "m-3", src: "/images/mood-board-1.jpg", alt: "Mood board inspiration", size: "large" },
-  { id: "m-4", src: "/images/mood-board-2.jpg", alt: "Mood board details", size: "medium" },
-  { id: "m-5", src: "/images/floral-bg.png", alt: "Floral background texture", size: "small" },
-  { id: "m-6", src: "/images/rose-bouquet.jpg", alt: "Rose detail", size: "medium" },
+  { id: "m-1", src: "/images/macro-pink.jpg", alt: { ar: "بتلات وردية مقربة", en: "Macro pink petals" }, size: "large" },
+  { id: "m-2", src: "/images/macro-purple.jpg", alt: { ar: "زهرة بنفسجية مقربة", en: "Macro purple bloom" }, size: "medium" },
+  { id: "m-3", src: "/images/mood-board-1.jpg", alt: { ar: "إلهام لوحة التصميم", en: "Mood board inspiration" }, size: "large" },
+  { id: "m-4", src: "/images/mood-board-2.jpg", alt: { ar: "تفاصيل لوحة التصميم", en: "Mood board details" }, size: "medium" },
+  { id: "m-5", src: "/images/floral-bg.png", alt: { ar: "ملمس خلفية زهرية", en: "Floral background texture" }, size: "small" },
+  { id: "m-6", src: "/images/rose-bouquet.jpg", alt: { ar: "تفاصيل وردة", en: "Rose detail" }, size: "medium" },
 ];
 
 const textures = [
@@ -77,21 +78,70 @@ export default function MoodBoardPage() {
 
   return (
     <div className="space-y-0">
-      {/* Hero */}
-      <section className="relative py-24 lg:py-36 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a1a] via-[#1a0a2e] to-[#2d0a3e]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.15),transparent_50%)]" />
+      {/* Compact Section Header */}
+      <section className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a0a1a, #1a0a2e, #0a0a1a)' }}>
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 opacity-30" style={{
+          background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 50%, #8b5cf6 100%)',
+          backgroundSize: '200% 200%',
+          animation: 'gradientShift 8s ease infinite'
+        }} />
+        {/* Floating dots */}
+        <div className="absolute top-8 left-[20%] w-2 h-2 rounded-full bg-purple-400/50" style={{ animation: 'floatingDot 4s ease-in-out infinite' }} />
+        <div className="absolute top-20 right-[12%] w-1.5 h-1.5 rounded-full bg-purple-300/40" style={{ animation: 'floatingDotAlt 5s ease-in-out infinite 1s' }} />
+        <div className="absolute bottom-10 left-[35%] w-2.5 h-2.5 rounded-full bg-violet-400/30" style={{ animation: 'floatingDot 6s ease-in-out infinite 0.5s' }} />
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <Palette className="size-12 text-violet-400 mx-auto mb-6" />
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
-              {t(locale, "moodboard.title")}
-            </h1>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
-              {t(locale, "moodboard.subtitle")}
-            </p>
-          </motion.div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-sm text-white/40 mb-6">
+            <button onClick={() => { usePageStore.getState().setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-primary transition-colors">
+              {locale === 'ar' ? 'الرئيسية' : 'Home'}
+            </button>
+            <ChevronLeft className="size-3" />
+            <span className="text-white/70">{t(locale, 'moodboard.title')}</span>
+          </nav>
+
+          {/* Title row with icon */}
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+              <Palette className="size-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                {t(locale, 'moodboard.title')}
+              </h1>
+              <p className="text-sm text-white/50 mt-1">{t(locale, 'moodboard.subtitle')}</p>
+            </div>
+          </div>
+
+          {/* Color palette swatch strip */}
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+            {colorPalettes.slice(0, 4).map((palette) => (
+              <div
+                key={palette.id}
+                onClick={() => setActivePalette(activePalette === palette.id ? null : palette.id)}
+                className={`group relative flex-shrink-0 w-44 sm:w-52 rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:scale-[1.03] ${
+                  activePalette === palette.id ? 'ring-2 ring-primary' : ''
+                }`}
+                style={{ background: '#0f0d1a', border: '1px solid rgba(139,92,246,0.15)' }}
+              >
+                <div className="p-4">
+                  <p className="text-white text-sm font-semibold mb-3">
+                    {locale === 'ar' ? palette.name.ar : palette.name.en}
+                  </p>
+                  <div className="flex gap-1.5">
+                    {palette.colors.map((color, ci) => (
+                      <div
+                        key={ci}
+                        className="w-8 h-8 rounded-full border border-white/10"
+                        style={{ backgroundColor: color }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -170,7 +220,7 @@ export default function MoodBoardPage() {
                       >
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                         <div className="absolute bottom-0 inset-x-0 p-4">
-                          <p className="text-white font-semibold text-sm">{product.name}</p>
+                          <p className="text-white font-semibold text-sm">{locale === "ar" && product.nameAr ? product.nameAr : product.name}</p>
                         </div>
                       </div>
                     </motion.div>

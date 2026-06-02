@@ -14,13 +14,11 @@ import {
   PartyPopper,
   Palette,
   Trees,
-  ChevronDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePageStore } from '@/store/usePageStore';
 import { useLanguageStore } from '@/store/useLanguageStore';
 import { t } from '@/lib/i18n';
-import { testimonials } from '@/data/testimonials';
 import { blogPosts } from '@/data/blog-posts';
 
 /* ────────────────── Animation Helpers ────────────────── */
@@ -81,7 +79,7 @@ function FloatingPetal() {
 function SectionDivider({ variant = 'gradient' }: { variant?: 'gradient' | 'dots' }) {
   if (variant === 'dots') {
     return (
-      <div className="flex items-center justify-center py-8">
+      <div className="flex items-center justify-center py-6">
         <div className="flex items-center gap-2">
           {[0, 1, 2].map((i) => (
             <div
@@ -99,7 +97,7 @@ function SectionDivider({ variant = 'gradient' }: { variant?: 'gradient' | 'dots
     );
   }
   return (
-    <div className="flex items-center justify-center py-12">
+    <div className="flex items-center justify-center py-8">
       <div
         className="h-[1px] w-32 sm:w-48"
         style={{ background: 'linear-gradient(90deg, transparent, #8b5cf6, #6d28d9, transparent)' }}
@@ -167,6 +165,39 @@ const serviceItems = [
   { key: 'installations', icon: Trees, color: 'from-indigo-500 to-violet-700' },
 ];
 
+/* ────────────────── Inline Bilingual Testimonials ────────────────── */
+
+const testimonialsData = [
+  {
+    id: 't-1',
+    name: { ar: 'فاطمة الحربي', en: 'Fatima Al-Harbi' },
+    comment: { ar: 'حديقة بلوم جعلت يوم زفافي سحرياً بكل تفاصيله. تنسيقات الأزهار فاقت كل التوقعات.', en: 'Bloom Garden made my wedding day absolutely magical. The floral arrangements exceeded every expectation.' },
+    rating: 5,
+  },
+  {
+    id: 't-2',
+    name: { ar: 'ليلى محمود', en: 'Layla Mahmoud' },
+    comment: { ar: 'طلبت باقة الورد الفاخرة لذكرى زواجنا وكانت مذهلة. الورود المحفظة لا تزال جميلة بعد أشهر!', en: 'I ordered the Luxury Rose Gift Box for our anniversary and it was absolutely stunning. The preserved roses are still beautiful after months!' },
+    rating: 5,
+  },
+  {
+    id: 't-3',
+    name: { ar: 'عمر خليل', en: 'Omar Khalil' },
+    comment: { ar: 'خدمة الاشتراك الشهري حوّلت أجواء مكتبنا بالكامل. فريقنا يحبها والعملاء دائماً يعلّقون عليها.', en: 'Their monthly subscription service has completely transformed our office atmosphere. Our team loves it and clients always comment on it.' },
+    rating: 5,
+  },
+];
+
+/* ────────────────── Category Map for Journal ────────────────── */
+
+const categoryMap: Record<string, { ar: string; en: string }> = {
+  'Flower Care': { ar: 'العناية بالزهور', en: 'Flower Care' },
+  'Seasonal': { ar: 'موسمية', en: 'Seasonal' },
+  'Gift Guides': { ar: 'أدلة الهدايا', en: 'Gift Guides' },
+  'Gift Guide': { ar: 'أدلة الهدايا', en: 'Gift Guide' },
+  'Floral Design': { ar: 'تصميم الأزهار', en: 'Floral Design' },
+};
+
 /* ────────────────── Animated Counter ────────────────── */
 
 function AnimatedNumber({ target, suffix = '' }: { target: string; suffix?: string }) {
@@ -230,14 +261,14 @@ function MarqueeBanner() {
 
 function HorizontalGallery({ locale }: { locale: 'ar' | 'en' }) {
   const galleryItems = [
-    { id: 'hg1', image: '/images/rose-bouquet.jpg', title: { ar: 'عرس ملكي', en: 'Royal Wedding' } },
-    { id: 'hg2', image: '/images/wedding-bouquet.jpg', title: { ar: 'باقة العروس', en: 'Bridal Bouquet' } },
-    { id: 'hg3', image: '/images/orchid-set.jpg', title: { ar: 'أوركيد ذهبي', en: 'Golden Orchid' } },
-    { id: 'hg4', image: '/images/lavender-bouquet.jpg', title: { ar: 'حلم لافندر', en: 'Lavender Dream' } },
-    { id: 'hg5', image: '/images/gift-box.jpg', title: { ar: 'هدية فاخرة', en: 'Luxury Gift' } },
-    { id: 'hg6', image: '/images/mixed-bouquet.jpg', title: { ar: 'باقة ربيعية', en: 'Spring Mix' } },
-    { id: 'hg7', image: '/images/white-lilies.jpg', title: { ar: 'زنابق بيضاء', en: 'White Lilies' } },
-    { id: 'hg8', image: '/images/brand-roses.jpg', title: { ar: 'علامتنا', en: 'Our Brand' } },
+    { id: 'hg1', image: '/images/hero-middlemist.jpg', title: { ar: 'زهرة ميدلماي النادرة', en: 'Rare Middlemist Red' } },
+    { id: 'hg2', image: '/images/rose-bouquet.jpg', title: { ar: 'وردة جولييت', en: 'Juliet Rose' } },
+    { id: 'hg3', image: '/images/orchid-set.jpg', title: { ar: 'أوركيد نادر', en: 'Rare Orchid' } },
+    { id: 'hg4', image: '/images/white-lilies.jpg', title: { ar: 'زنابق بيضاء', en: 'White Lilies' } },
+    { id: 'hg5', image: '/images/lavender-bouquet.jpg', title: { ar: 'لافندر', en: 'Lavender' } },
+    { id: 'hg6', image: '/images/pink-tulips.jpg', title: { ar: 'زنابق وردية', en: 'Pink Tulips' } },
+    { id: 'hg7', image: '/images/gift-box.jpg', title: { ar: 'صندوق هدايا', en: 'Gift Box' } },
+    { id: 'hg8', image: '/images/wedding-bouquet.jpg', title: { ar: 'باقة زفاف', en: 'Wedding Bouquet' } },
   ];
 
   const { setCurrentPage } = usePageStore();
@@ -250,7 +281,7 @@ function HorizontalGallery({ locale }: { locale: 'ar' | 'en' }) {
   const bgUrl = (path: string) => `url(${path})`;
 
   return (
-    <div className="relative overflow-hidden py-16 lg:py-20">
+    <div className="relative overflow-hidden py-12 lg:py-16">
       <div
         className="flex gap-5 overflow-x-auto px-4 sm:px-6 lg:px-8 pb-4 snap-x snap-mandatory"
         style={{ scrollbarWidth: 'none' }}
@@ -306,83 +337,106 @@ export default function HomePage() {
   };
 
   return (
-    <div className="space-y-0">
+    <div>
 
-      {/* ═══════════════ SECTION 1: HERO — Middlemist Red Rose ═══════════════ */}
+      {/* ═══════════════ SECTION 1: HERO — Split Layout with Middlemist Rose ═══════════════ */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-black">
-        {/* Background image — Middlemist Red Rose */}
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-105"
-          style={{ backgroundImage: 'url(/images/hero-middlemist.jpg)' }}
-        />
-        {/* Cinematic dark overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/50 to-black/85" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-black/50" />
+        {/* Dark cinematic background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#06060e] via-[#0a0618] to-black" />
 
         {/* Purple ambient blurs */}
-        <div className="absolute top-32 right-20 w-96 h-96 bg-violet-600/15 rounded-full blur-[120px]" />
-        <div className="absolute bottom-20 left-10 w-72 h-72 bg-indigo-600/10 rounded-full blur-[100px]" />
+        <div className="absolute top-20 right-20 w-96 h-96 bg-violet-600/15 rounded-full blur-[120px]" />
+        <div className="absolute bottom-20 left-10 w-72 h-72 bg-purple-600/10 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-900/8 rounded-full blur-[180px]" />
 
         <FloatingPetal />
 
-        {/* Hero content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-          <div className="max-w-3xl">
-            {/* Pre-title badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ type: 'spring', bounce: 0.3, duration: 0.8 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/8 backdrop-blur-md border border-white/15 text-white/90 text-sm mb-8"
-            >
-              <Flower2 className="size-4" />
-              <span>Bloom Garden</span>
-            </motion.div>
-
-            {/* Main heading */}
-            <motion.h1
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight"
-            >
-              <span className="text-gradient-brand">{t(locale, 'app.slogan')}</span>
-            </motion.h1>
-
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="text-lg sm:text-xl text-white/60 max-w-2xl mb-10 leading-relaxed"
-            >
-              {t(locale, 'hero.subtitle')}
-            </motion.p>
-
-            {/* CTA buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
-              className="flex flex-wrap gap-4"
-            >
-              <Button
-                size="lg"
-                className="rounded-2xl bg-gradient-to-r from-violet-500 to-purple-600 text-white hover:from-violet-600 hover:to-purple-700 px-8 py-6 text-base shadow-lg shadow-violet-500/20"
-                onClick={() => navigate('museum')}
+        {/* Split hero content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Text side — in RTL this will be on the RIGHT */}
+            <div className="order-2 lg:order-1">
+              {/* Pre-title badge */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ type: 'spring', bounce: 0.3, duration: 0.8 }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/8 backdrop-blur-md border border-white/15 text-white/90 text-sm mb-8"
               >
-                {t(locale, 'hero.explore')}
-                <ArrowRight className={`size-5 ${locale === 'ar' ? 'rotate-180 ms-2' : 'me-2'}`} />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="rounded-2xl border-white/25 text-white hover:bg-white/8 backdrop-blur-sm px-8 py-6 text-base"
-                onClick={() => navigate('artisans')}
+                <Flower2 className="size-4" />
+                <span>{locale === 'ar' ? 'حديقة بلوم' : 'Bloom Garden'}</span>
+              </motion.div>
+
+              {/* Main heading */}
+              <motion.h1
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight"
               >
-                {t(locale, 'hero.about')}
-              </Button>
-            </motion.div>
+                <span className="text-gradient-brand">{t(locale, 'app.slogan')}</span>
+              </motion.h1>
+
+              {/* Subtitle */}
+              <motion.p
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+                className="text-lg sm:text-xl text-white/60 max-w-2xl mb-10 leading-relaxed"
+              >
+                {t(locale, 'hero.subtitle')}
+              </motion.p>
+
+              {/* CTA buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.6 }}
+                className="flex flex-wrap gap-4"
+              >
+                <Button
+                  size="lg"
+                  className="rounded-2xl bg-gradient-to-r from-violet-500 to-purple-600 text-white hover:from-violet-600 hover:to-purple-700 px-8 py-6 text-base shadow-lg shadow-violet-500/20"
+                  onClick={() => navigate('museum')}
+                >
+                  {t(locale, 'hero.explore')}
+                  <ArrowRight className={`size-5 ${locale === 'ar' ? 'rotate-180 ms-2' : 'me-2'}`} />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-2xl border-white/25 text-white hover:bg-white/8 backdrop-blur-sm px-8 py-6 text-base"
+                  onClick={() => navigate('artisans')}
+                >
+                  {t(locale, 'hero.about')}
+                </Button>
+              </motion.div>
+            </div>
+
+            {/* Image side — in RTL this will be on the LEFT */}
+            <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
+                className="relative"
+              >
+                {/* Outer glow ring */}
+                <div className="absolute inset-0 rounded-full bg-violet-500/10 blur-[40px] scale-110" />
+
+                {/* Oval/Circular clipped image */}
+                <div
+                  className="relative max-h-[70vh] w-[320px] sm:w-[400px] lg:w-[480px] xl:w-[540px] rounded-full overflow-hidden border-2 border-white/10 shadow-2xl shadow-violet-900/30"
+                >
+                  <img
+                    src="/images/hero-middlemist.jpg"
+                    alt={locale === 'ar' ? 'زهرة ميدلماي الحمراء النادرة' : "Middlemist's Red Rose"}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                </div>
+              </motion.div>
+            </div>
           </div>
         </div>
 
@@ -405,14 +459,14 @@ export default function HomePage() {
       <MarqueeBanner />
 
       {/* ═══════════════ SECTION 2: BRAND SHOWCASE ═══════════════ */}
-      <section className="relative py-20 lg:py-28 bg-background overflow-hidden">
+      <section className="relative py-12 lg:py-16 bg-background overflow-hidden">
         {/* Ambient glow */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-[600px] h-[600px] bg-violet-500/4 rounded-full blur-[150px]" />
         </div>
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeInUp} className="text-center mb-12">
+          <motion.div {...fadeInUp} className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
               <span className="text-gradient-brand">{t(locale, 'brandShowcase.tagline')}</span>
             </h2>
@@ -465,11 +519,11 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════ SECTION 2.5: HORIZONTAL SCROLL GALLERY ═══════════════ */}
-      <section className="relative py-16 lg:py-20 bg-background overflow-hidden">
+      <section className="relative py-12 lg:py-16 bg-background overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
           <motion.div {...fadeInUp} className="flex items-end justify-between">
             <div>
-              <span className="text-sm text-primary/60 uppercase tracking-widest">Portfolio</span>
+              <span className="text-sm text-primary/60 uppercase tracking-wider">{locale === 'ar' ? 'معرض' : 'Portfolio'}</span>
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground mt-1">
                 {locale === 'ar' ? 'معرض أعمالنا المختارة' : 'Selected Works'}
               </h2>
@@ -486,7 +540,7 @@ export default function HomePage() {
       <SectionDivider variant="dots" />
 
       {/* ═══════════════ SECTION 3: PHILOSOPHY ═══════════════ */}
-      <section className="relative py-24 lg:py-36 bg-gradient-to-b from-background via-card/50 to-background overflow-hidden">
+      <section className="relative py-16 lg:py-24 bg-gradient-to-b from-background via-card/50 to-background overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(139,92,246,0.2), transparent)' }} />
         <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(109,40,217,0.2), transparent)' }} />
 
@@ -516,9 +570,9 @@ export default function HomePage() {
       <SectionDivider variant="gradient" />
 
       {/* ═══════════════ SECTION 4: DIGITAL FLORAL MUSEUM PREVIEW ═══════════════ */}
-      <section className="py-20 lg:py-32 bg-background">
+      <section className="py-12 lg:py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeInUp} className="text-center mb-16">
+          <motion.div {...fadeInUp} className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/8 text-primary text-sm mb-4">
               <Gem className="size-4" />
               <span>{t(locale, 'exhibitions.title')}</span>
@@ -605,7 +659,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════ SECTION 5: STATS COUNTER ═══════════════ */}
-      <section className="relative py-16 lg:py-20 overflow-hidden">
+      <section className="relative py-12 lg:py-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-[#06060e] via-[#12082e] to-[#06060e]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.1),transparent_70%)]" />
 
@@ -638,9 +692,9 @@ export default function HomePage() {
       <SectionDivider variant="dots" />
 
       {/* ═══════════════ SECTION 6: SERVICES ═══════════════ */}
-      <section className="py-20 lg:py-32 bg-background">
+      <section className="py-12 lg:py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeInUp} className="text-center mb-16">
+          <motion.div {...fadeInUp} className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
               {t(locale, 'services.title')}
             </h2>
@@ -688,9 +742,9 @@ export default function HomePage() {
       <SectionDivider variant="gradient" />
 
       {/* ═══════════════ SECTION 7: TESTIMONIALS ═══════════════ */}
-      <section className="py-20 lg:py-32 bg-gradient-to-b from-background via-card/30 to-background">
+      <section className="py-12 lg:py-16 bg-gradient-to-b from-background via-card/30 to-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeInUp} className="text-center mb-16">
+          <motion.div {...fadeInUp} className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
               {t(locale, 'testimonials.title')}
             </h2>
@@ -700,7 +754,7 @@ export default function HomePage() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {testimonials.slice(0, 3).map((item, i) => (
+            {testimonialsData.map((item, i) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 40 }}
@@ -719,15 +773,15 @@ export default function HomePage() {
                 </div>
 
                 <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">
-                  {item.comment}
+                  {locale === 'ar' ? item.comment.ar : item.comment.en}
                 </p>
 
                 <div className="flex items-center gap-4 mt-auto pt-6 border-t border-border/50">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm shrink-0">
-                    {item.name.charAt(0)}
+                    {locale === 'ar' ? item.name.ar.charAt(0) : item.name.en.charAt(0)}
                   </div>
                   <div>
-                    <p className="text-foreground font-semibold">{item.name}</p>
+                    <p className="text-foreground font-semibold">{locale === 'ar' ? item.name.ar : item.name.en}</p>
                     <p className="text-muted-foreground text-sm">
                       {t(locale, 'common.happyClient')}
                     </p>
@@ -742,13 +796,13 @@ export default function HomePage() {
       <SectionDivider variant="dots" />
 
       {/* ═══════════════ SECTION 8: JOURNAL PREVIEW ═══════════════ */}
-      <section className="py-20 lg:py-32 bg-background">
+      <section className="py-12 lg:py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeInUp} className="flex items-end justify-between mb-16">
+          <motion.div {...fadeInUp} className="flex items-end justify-between mb-10">
             <div>
               <div className="flex items-center gap-3 mb-3">
                 <BookOpen className="size-5 text-violet-400" />
-                <span className="text-sm text-muted-foreground uppercase tracking-wider">Journal</span>
+                <span className="text-sm text-muted-foreground uppercase tracking-wider">{locale === 'ar' ? 'المجلة' : 'Journal'}</span>
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
                 {t(locale, 'editorial.title')}
@@ -783,12 +837,8 @@ export default function HomePage() {
                 <div className="absolute inset-0 flex flex-col justify-end p-8">
                   <div className="flex items-center gap-3 mb-3">
                     <span className="px-3 py-1 rounded-full bg-white/8 backdrop-blur-sm text-white/80 text-xs">
-                      {locale === 'ar'
-                        ? latestPosts[0].category === 'Flower Care'
-                          ? 'العناية بالزهور'
-                          : latestPosts[0].category === 'Seasonal'
-                          ? 'موسمية'
-                          : 'أدلة الهدايا'
+                      {categoryMap[latestPosts[0].category]
+                        ? (locale === 'ar' ? categoryMap[latestPosts[0].category].ar : categoryMap[latestPosts[0].category].en)
                         : latestPosts[0].category}
                     </span>
                     <span className="text-white/40 text-xs">{latestPosts[0].readTime}</span>
@@ -820,12 +870,8 @@ export default function HomePage() {
                   <div className="absolute inset-0 flex flex-col justify-end p-6">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="px-2.5 py-0.5 rounded-full bg-white/8 backdrop-blur-sm text-white/80 text-xs">
-                        {locale === 'ar'
-                          ? post.category === 'Flower Care'
-                            ? 'العناية بالزهور'
-                            : post.category === 'Seasonal'
-                            ? 'موسمية'
-                            : 'أدلة الهدايا'
+                        {categoryMap[post.category]
+                          ? (locale === 'ar' ? categoryMap[post.category].ar : categoryMap[post.category].en)
                           : post.category}
                       </span>
                       <span className="text-white/40 text-xs">{post.readTime}</span>
@@ -852,7 +898,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════ SECTION 9: CONTACT CTA ═══════════════ */}
-      <section className="relative py-28 lg:py-36 overflow-hidden">
+      <section className="relative py-16 lg:py-20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#06060e] via-[#12082e] to-[#1a0a3e]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(139,92,246,0.15),transparent_60%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(109,40,217,0.1),transparent_60%)]" />
